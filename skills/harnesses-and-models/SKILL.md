@@ -17,7 +17,7 @@ The only combos the queue accepts:
 | `cursor-cli` | cursor/auto (Auto) |
 | `fx` | vercel_ai_gateway/anthropic/claude-sonnet-4.5 (Sonnet 4.5), vercel_ai_gateway/anthropic/claude-opus-4.6 (Opus 4.6) |
 | `v0` | v0/v0-mini (v0 Mini), v0/v0-pro (v0 Pro), v0/v0-max (v0 Max) |
-| `grok-build` | grok-build-0.1 (Grok Build 0.1) |
+| `grok-build` | grok-4.7 (Grok 4.7) |
 | `mastracode` | anthropic/claude-sonnet-5-5 (Sonnet 5.5), anthropic/claude-opus-5-5 (Opus 5.5), mastra/deepseek/deepseek-v4.1-flash (DeepSeek V4.1 Flash), mastra/z-ai/glm-5.3-flash (GLM 5.3 Flash), mastra/google/gemini-3.8-flash (Gemini 3.8 Flash), mastra/minimax/minimax-m3.1-flash (MiniMax M3.1 Flash), mastra/moonshotai/kimi-k3 (Kimi K3), mastra/qwen/qwen3.8-flash (Qwen3.8 Flash) |
 | `copilot-cli` | anthropic/claude-sonnet-5-5 (Sonnet 5.5), anthropic/claude-opus-5-5 (Opus 5.5) |
 
