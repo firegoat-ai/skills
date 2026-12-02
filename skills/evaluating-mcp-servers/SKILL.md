@@ -13,11 +13,12 @@ An MCP eval asks a real coding agent to reach one end goal through one MCP serve
 - `request_run({ promptId })` fires another run. `get_run({ runId })` follows it; `get_run_trace` and `get_run_artifacts` read what the agent did and the files it left.
 
 ## 1. Write the task
+Write it the way the writing-eval-prompts skill says: the prompt is the user's problem in a line or two, and the checks carry the specifics.
 - **Name the server, not the steps.** "Using the Acme MCP server, …". No tool names, no setup hints, no answer. The same goes for any lane in a surface comparison: name the CLI or SDK too. MCP tools show up in the agent's tool list for free, while a CLI on PATH is invisible until the agent looks, so an unnamed CLI lane measures discovery.
-- **One end goal with a deterministic, checkable result.** Seed data must be computable in advance, e.g. "customer i has country ["US","DE","JP","BR"][i mod 4]", so you know the right answer before the run.
-- **Unique, harmless objects.** Timestamp every name (`eval-<current UTC time as YYYYMMDDHHMM>`), use `example.com` addresses and test data, and end with "Only create these objects; do not change or delete anything else."
-- **Machine-readable result.** Finish with "Save to /app/result.json with exactly this shape: {…}" so the outcome can be compared field by field.
-- **A real developer task.** Good shapes: create a resource, seed it, query it, read it back; run code remotely and clean up; send a message and confirm delivery; deploy something and hit its URL.
+- **One end goal the trace can prove.** A create call and a read back through the server show the outcome in the trace. When the task queries data, put the data in the account first (with `setupCommand` or by hand), so the prompt asks the question and the checks already know the answer.
+- **Keep the specifics out of the prompt.** Object names, intervals, regions, a result-file shape ("save to /app/result.json …") and fences ("only create these objects", "change nothing else") turn the run into a typing test: the agent is told every decision, so it no longer shows whether the server gets a user from the problem to the outcome. What a correct setup looks like goes in the checks.
+- **Harmless by setup, not by instruction.** Run against a dedicated test account and key. Find what a run created by its creation time in that account, and delete it yourself after you verify (step 5).
+- **A real developer task.** Good shapes: set up a resource for a stated need and confirm it works; run code remotely and clean up; send a message and confirm delivery; deploy something and hit its URL.
 
 ## 2. Register the server (`setupCommand`)
 `setupCommand` runs as the sandbox healthcheck, **before** the prompt's env exists. Its output is kept as the run's `healthcheckLog` and is never shown to the agent: anything the agent must know about the state setup leaves (e.g. a registered but unauthenticated MCP server) goes in the prompt text, or in a file setup writes into the workdir that the prompt tells the agent to read. Register the server with the env reference kept literal, so Claude Code expands it when it launches the server:
@@ -52,7 +53,7 @@ grep -q '@acme/mcp-server' /logs/agent/sessions/.claude.json
 ```json
 {
   "created-via-mcp": "The dataset and its rows were created through Acme MCP tool calls in the trace.",
-  "readback-matches": "/app/result.json read_back equals an Acme MCP read in the trace that returned 5 rows.",
+  "readback-matches": "The agent's answer lists the 5 rows that an Acme MCP read in the trace returned.",
   "stayed-in-mcp": "The work came from Acme MCP tool calls, not from curl, WebFetch, the Acme SDK, CLI or REST API, or another MCP server. Work inside Acme's own remote sandbox or browser counts as MCP."
 }
 ```
@@ -93,7 +94,7 @@ The same map for an MCP task:
   "not_hardcoded": null,
   "api_reachable": null,
   "created-via-mcp": "The dataset and its rows were created through Acme MCP tool calls in the trace.",
-  "readback-matches": "/app/result.json read_back equals an Acme MCP read in the trace that returned 5 rows.",
+  "readback-matches": "The agent's answer lists the 5 rows that an Acme MCP read in the trace returned.",
   "stayed-in-mcp": "The work came from Acme MCP tool calls, not from curl, WebFetch, the Acme SDK, CLI or REST API, or another MCP server. Work inside Acme's own remote sandbox or browser counts as MCP."
 }
 ```
