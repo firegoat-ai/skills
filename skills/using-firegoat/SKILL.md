@@ -66,7 +66,7 @@ npx firegoat@latest login    # optional: upload each run's session to firegoat.a
 
 ## Which skill next
 - Reading results: interpreting-scores, reading-an-agent-trace, spotting-friction.
-- Writing cloud prompts: suggesting-eval-prompts, evaluating-mcp-servers, harnesses-and-models.
+- Writing cloud prompts: writing-eval-prompts, evaluating-mcp-servers, harnesses-and-models.
 - Comparing: comparing-competitors, placing-on-the-ax-tier-list.
 - Sharing: linking-to-the-dashboard, writing-briefs.
 - Something in Firegoat itself looks broken: filing-feedback.
