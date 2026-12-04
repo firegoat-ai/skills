@@ -9,7 +9,7 @@ Every run, prompt, and trace turn has a canonical dashboard page. When you cite 
 ## Link formats
 With `{orgDomain}` = the org's domain (e.g. `mastra.ai`):
 - Prompt detail: `https://firegoat.ai/evals/{orgDomain}/prompts/{promptId}` (promptId is a uuid)
-- Run (agent trace): `https://firegoat.ai/evals/{orgDomain}/reports/{slug}`. Opens the trace, or the report when the run has no trace (e.g. setup failed). Cite this by default.
+- Run (agent trace): `https://firegoat.ai/evals/{orgDomain}/reports/{slug}`. Opens the trace. Cite this by default; for a run with no trace (e.g. setup failed), link `/report` instead.
 - Trace with turn anchor: `https://firegoat.ai/evals/{orgDomain}/reports/{slug}/trace#turn-{N}`
 - Legacy report page: `https://firegoat.ai/evals/{orgDomain}/reports/{slug}/report`. Link it only when the user asks for the report.
 - Run status (in-flight): `https://firegoat.ai/evals/{orgDomain}/runs/{runId}`
