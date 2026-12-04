@@ -9,9 +9,9 @@ Every run, prompt, and trace turn has a canonical dashboard page. When you cite 
 ## Link formats
 With `{orgDomain}` = the org's domain (e.g. `mastra.ai`):
 - Prompt detail: `https://firegoat.ai/evals/{orgDomain}/prompts/{promptId}` (promptId is a uuid)
-- Report overview: `https://firegoat.ai/evals/{orgDomain}/reports/{slug}`
-- Full report: `https://firegoat.ai/evals/{orgDomain}/reports/{slug}/report`
+- Run (agent trace): `https://firegoat.ai/evals/{orgDomain}/reports/{slug}`. Opens the trace, or the report when the run has no trace (e.g. setup failed). Cite this by default.
 - Trace with turn anchor: `https://firegoat.ai/evals/{orgDomain}/reports/{slug}/trace#turn-{N}`
+- Legacy report page: `https://firegoat.ai/evals/{orgDomain}/reports/{slug}/report`. Link it only when the user asks for the report.
 - Run status (in-flight): `https://firegoat.ai/evals/{orgDomain}/runs/{runId}`
 - Org home: `https://firegoat.ai/evals/{orgDomain}`
 
@@ -23,12 +23,12 @@ With `{orgDomain}` = the org's domain (e.g. `mastra.ai`):
 ## Where the ids come from
 - `get_prompt_benchmarks` returns `prompt.{ id, orgDomain }` — prompt links are fully constructible.
 - `list_prompts` / `get_prompt` return `id` but NOT `orgDomain` — use the org domain you're operating for (your conversation's org context).
-- `list_runs` / `get_run` already return **absolute** `runUrl`, `statusUrl`, and (when a report exists) `report.url` (the dashboard report page) and `report.apiUrl` (the REST resource) — prefer those returned URLs over hand-constructing.
+- `list_runs` / `get_run` already return **absolute** `runUrl`, `statusUrl`, and (when a report exists) `report.url` (the run's link, which opens the agent trace) and `report.apiUrl` (the REST resource) — prefer those returned URLs over hand-constructing.
 - `list_reports` / `get_report` / `get_trace` return `slug` but NOT `orgDomain` — use your conversation's org context for the link.
 
 The org segment must be the **canonical org domain that owns the prompt/report** — the pages redirect if it's wrong, so use the orgDomain a tool returned (or the returned absolute URL), not a guess.
 
 ## Practical loop
-1. Whenever you cite a run, prompt, or trace turn, construct the full URL from the formats above.
+1. Whenever you cite a run, prompt, or trace turn, construct the full URL from the formats above. For a run, that is the trace: the bare `/reports/{slug}` or `report.url`.
 2. Get `orgDomain` from the tool response when available, otherwise from your conversation's org context.
 3. Citing evidence from a specific trace turn? Link `.../trace#turn-N` (with the screenshot-merge caveat above) so the human lands on the exact moment — this is also how you let them see browser screenshots you can only read as text (see the reading-browser-screenshots skill).
