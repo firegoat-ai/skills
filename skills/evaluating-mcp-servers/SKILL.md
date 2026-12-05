@@ -36,6 +36,7 @@ grep -q '@acme/mcp-server' /logs/agent/sessions/.claude.json
 
 - Short-lived tokens (OAuth client credentials): setup writes a launcher script that mints the token from env, then `exec`s the server.
 - Browser-only OAuth, a desktop keychain or an interactive login can't run headless: report the server as not evaluable.
+- This registration reaches Claude Code only. Run MCP evals on the `claude-code` harness. Codex reads a config home that its harness rewrites after setup, so a `codex mcp add` or a `~/.codex/config.toml` written in `setupCommand` never takes effect and the run measures nothing. Never write another agent's config in setup. Tell the user an MCP lane on Codex is not supported yet.
 - Add `ScheduleWakeup` and `CronCreate` to `permissions.deny` in `/opt/claude-settings.json`; a headless session ends when the agent schedules a wakeup.
 
 ## 3. Configure the run
