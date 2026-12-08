@@ -10,7 +10,7 @@ Firegoat runs AX evals: a real coding agent does a task with a developer product
 
 | | Cloud (Firegoat account) | Local (no account) |
 |---|---|---|
-| Where evals run | Firegoat's sandboxes, with a browser agent for sign-ups and logins | Your machine, with your own coding agent, no sandbox |
+| Where evals run | Firegoat's sandboxes, with a browser agent for sign-ups and logins (on claude-code, codex, opencode and grok-build) | Your machine, with your own coding agent, no sandbox |
 | Tools | MCP server, `evals` CLI, REST API, dashboard | `npx firegoat@latest` (the Firegoat CLI) |
 | Tests live in | Your org's prompts in Firegoat | `firegoat.yaml` in your repo |
 | Graded by | A judge: end goal plus checks, with metrics and insights | Script checks set the exit code; your coding agent judges the end goal itself |

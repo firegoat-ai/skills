@@ -14,7 +14,7 @@ Competitors are sub-prompts: rows whose `parentPromptId` points at the parent pr
   - `prompt: { id, title, text, endGoal, orgDomain }`
   - `self: { provider, runCount, latest, history[] } | null` — the "you" lane (the prompt's own provider).
   - `competitors: [ { provider, runCount, latest, history[] } ]` — one lane per competitor sub-prompt.
-  - Each lane's `latest`/`history[]` item is `{ slug, timestamp, score, grade, status, metrics, runType }`. `provider` is `{ id, slug, name, url }`. This mirrors the prompt-detail page the user sees. The per-lane `history[]` (ordered oldest→newest) is your trajectory source — read it for "closing the gap" vs "falling behind", not just point-in-time.
+  - Each lane's `latest`/`history[]` item is `{ slug, timestamp, status, metrics, runType }` (ignore any `score`/`grade` field). `provider` is `{ id, slug, name, url }`. This mirrors the prompt-detail page the user sees. The per-lane `history[]` (ordered oldest→newest) is your trajectory source — read it for "closing the gap" vs "falling behind", not just point-in-time.
 - `get_report({ slug })` — pull the full per-run detail (`metrics`, `legacy.frictionPoints`, `legacy.keyFinding`, `summary`, `recommendations`) for a specific slug once you've picked runs to contrast (e.g. each provider's `latest.slug` from `get_prompt_benchmarks`). To compare two runs, fetch each slug and diff their `metrics` yourself. Note: `score`, `grade`, and `dimensions` are no longer part of the report output.
 - `list_prompts()` — to find the parent `promptId` (it lists **top-level** prompts only; competitor sub-prompts are intentionally excluded).
 - `list_sub_prompts({ promptId })` — a lighter lookup when you only need the competitor lanes themselves (id, status, `targetProvider: { id, slug, name, url }`) and not their run history; prefer `get_prompt_benchmarks` once you're actually comparing runs.
@@ -23,7 +23,7 @@ Competitors are sub-prompts: rows whose `parentPromptId` points at the parent pr
 Runs are only comparable on the **same prompt**. Even then, a prompt can run on multiple harness·model combos over time, and metrics like `time`/`cost` shift with the harness. So:
 - Compare lanes within one `get_prompt_benchmarks` result (same task).
 - When contrasting specific runs, prefer runs on the same harness/model; if they differ, say so rather than treating a raw time delta as a clean win.
-- Lead with metric deltas (time, cost, errors, interruptions, tool calls) and the judged insights (`legacy.keyFinding`/`recommendations` via `get_report`). The report output no longer carries `score`/`grade`/`dimensions`, so build the comparison from metrics and insights, never from a grade.
+- Lead with metric deltas (time, cost, errors, interruptions, tool calls) and the judged key finding (`legacy.keyFinding` via `get_report`); derive fixes from the trace (spotting-friction). The report output no longer carries `score`/`grade`/`dimensions`, so build the comparison from metrics and insights, never from a grade.
 
 ## Writing the narrative
 - Frame as movement, not static standings: "closed the gap from 30s to 12s", "moved from #3 to #1 on this flow" — grounded in `history[]`.

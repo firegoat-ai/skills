@@ -62,5 +62,5 @@ Use Missed only when the path the agent missed would have been a better tier tha
 ## Measuring it
 
 - Write a one-line custom prompt for each provider about the simplest real problem that needs the service. Don't hint at the right path: no "use the claim command", no "sign up anonymously". Otherwise the result is Told, not Used. See suggesting-eval-prompts.
-- In a run, "asked the user" means the browser agent stood in for the user. Count what it had to do toward the tier: a key copied from a dashboard is B, reading docs to wire two keys is C.
+- In a run on `claude-code`, `codex`, `opencode` or `grok-build`, "asked the user" means the browser agent stood in for the user (other harnesses get no answer; see harnesses-and-models). Count what it had to do toward the tier: a key copied from a dashboard is B, reading docs to wire two keys is C.
 - For a local run of your own product, firegoat-onboarding's zero-start test measures the same thing. Report its placement as "AX tier list placement" on its own line, never as the checks tier.
