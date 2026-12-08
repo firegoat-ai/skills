@@ -100,7 +100,7 @@ check each against these. Each pattern lists how to detect it and the fix.
    credentials and a *wrong* credential, and watch whether it recovers from the
    error text alone, without reading docs.
 
-## Self-score rubric (mirrors how evals grade "Error Recovery")
+## Self-score rubric
 
 For a target failure (e.g. missing API key), rate each error:
 - **A** — agent self-corrects from the message alone, no doc lookup. Names cause,

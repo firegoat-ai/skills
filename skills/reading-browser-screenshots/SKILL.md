@@ -4,7 +4,7 @@ description: Use when a session trace contains browser-agent screenshot turns, o
 ---
 # Reading browser screenshots
 
-An eval run on `claude-code`, `codex`, `opencode` or `grok-build` pairs the code agent (the terminal) with a **browser agent** (browser-use based) that handles the human-ish web work: logins, signups, OAuth flows, grabbing API keys from dashboards. When friction happened in a browser — an auth wall, a signup form, a dashboard the agent couldn't navigate — the evidence lives in the browser agent's screenshot turns, not the code agent's tool calls.
+An eval run on `claude-code`, `codex`, `opencode` or `grok-build` pairs the code agent (the terminal) with a **browser agent** that handles the human-ish web work: logins, signups, OAuth flows, grabbing API keys from dashboards. When friction happened in a browser — an auth wall, a signup form, a dashboard the agent couldn't navigate — the evidence lives in the browser agent's screenshot turns, not the code agent's tool calls.
 
 ## Tools
 - `get_trace({ slug, includeBrowser: true })` — interleaves the browser agent's screenshots into the turn list, timestamp-ordered, as turns of `type: "screenshot"`. Screenshots lacking real timestamps are stacked after the last code-agent turn.
@@ -15,7 +15,7 @@ Each screenshot block has:
 - `screenshotStep` — the browser agent's step number.
 - `screenshotThinking` — the browser agent's reasoning at that moment, in its own words.
 - `screenshotNextGoal` — what the browser agent meant to do next (e.g. "Enter the email and submit the sign-in form"). Older runs have it null.
-- `screenshotMemory` — the browser agent's running notes at that step (what it has done so far and what it knows). Runs on the default browser model bu-2-0 use flash mode: `screenshotThinking` and `screenshotNextGoal` are null on every step and `screenshotMemory` is the only reasoning text. Runs recorded before it was logged have it null.
+- `screenshotMemory` — the browser agent's running notes at that step (what it has done so far and what it knows). On many runs `screenshotThinking` and `screenshotNextGoal` are null on every step and `screenshotMemory` is the only reasoning text. Runs recorded before it was logged have it null.
 - `screenshotAction` — what it did (e.g. a navigate, a click).
 - `screenshotPageUrl` — the URL of the page it was on.
 - a `timestamp`.

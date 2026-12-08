@@ -22,7 +22,7 @@ A brief is a short page the whole org reads at `/{org}/briefs/{slug}` once publi
 Keep it to one screen. Use these sections, in this order:
 
 1. **Bottom line.** Two or three sentences: what was measured, the result, and the one thing to do about it.
-2. **Grade table.** One row per product, lane or prompt: the grade (score, checks passed, or tier), runs counted, and a few words on why. For an AX tier list placement, use the four criteria and the discovery column from placing-on-the-ax-tier-list.
+2. **Grade table.** One row per product, lane or prompt: the grade (checks passed, or tier), runs counted, and a few words on why. For an AX tier list placement, use the four criteria and the discovery column from placing-on-the-ax-tier-list.
 3. **Evidence.** For every claim in the table, cite the run inline with `[[mention:<report-slug>]]`, and link the exact moment with the trace URL `.../reports/{slug}/trace#turn-N` (see linking-to-the-dashboard for the URL and the turn numbering). Quote the agent's own words where they show the problem.
 4. **Fixes.** What the product owner can change, most impact first, each tied to the evidence above.
 5. **Confidence.** How many runs, which harness and model, and what the result rests on: traces, docs, or a check you ran. Say what would change the conclusion.

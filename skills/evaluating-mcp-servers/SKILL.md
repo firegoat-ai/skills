@@ -39,7 +39,7 @@ grep -q '@acme/mcp-server' /logs/agent/sessions/.claude.json
 - Add `ScheduleWakeup` and `CronCreate` to `permissions.deny` in `/opt/claude-settings.json`; a headless session ends when the agent schedules a wakeup.
 
 ## 3. Configure the run
-- `harnessModel: { harness: "claude-code", model: <a 1M-context model id> }` (ids in harnesses-and-models) and `env: { ENABLE_TOOL_SEARCH: "true", ACME_API_KEY: "…" }`. Without tool search, a server with hundreds of tools can fill the context before work starts.
+- `harnessModel: { harness: "claude-code", model: <model id> }` (ids in harnesses-and-models; a `[1m]` id such as `claude-sonnet-5-5[1m]` gives a 1M-token window) and `env: { ENABLE_TOOL_SEARCH: "true", ACME_API_KEY: "…" }`. Without tool search, a server with hundreds of tools can fill the context before work starts.
 - `scaffold: "blank"`, `frequency: "none"` while you iterate. One run to prove the setup, then three or more per server before comparing.
 - Comparing servers: one parent prompt per category, one sibling per server (`parentPromptId`, `targetProviderId`). One run per shared account at a time.
 
