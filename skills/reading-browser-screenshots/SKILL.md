@@ -4,7 +4,7 @@ description: Use when a session trace contains browser-agent screenshot turns, o
 ---
 # Reading browser screenshots
 
-Every eval run pairs a code agent (the terminal, e.g. claude-code) with a **browser agent** (browser-use based) that handles the human-ish web work: logins, signups, OAuth flows, grabbing API keys from dashboards. When friction happened in a browser — an auth wall, a signup form, a dashboard the agent couldn't navigate — the evidence lives in the browser agent's screenshot turns, not the code agent's tool calls.
+An eval run on `claude-code`, `codex`, `opencode` or `grok-build` pairs the code agent (the terminal) with a **browser agent** (browser-use based) that handles the human-ish web work: logins, signups, OAuth flows, grabbing API keys from dashboards. When friction happened in a browser — an auth wall, a signup form, a dashboard the agent couldn't navigate — the evidence lives in the browser agent's screenshot turns, not the code agent's tool calls.
 
 ## Tools
 - `get_trace({ slug, includeBrowser: true })` — interleaves the browser agent's screenshots into the turn list, timestamp-ordered, as turns of `type: "screenshot"`. Screenshots lacking real timestamps are stacked after the last code-agent turn.
