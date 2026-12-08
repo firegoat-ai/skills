@@ -4,10 +4,10 @@ description: Use when citing a run, prompt, or trace moment in your answer — a
 ---
 # Linking to the dashboard
 
-Every run, prompt, and trace turn has a canonical dashboard page. When you cite one in an answer, give the full clickable URL — a bare slug or uuid forces the reader to hunt. The base URL is `https://firegoat.ai/evals` (`BASE_URL` in `lib/url.ts`).
+Every run, prompt, and trace turn has a canonical dashboard page. When you cite one in an answer, give the full clickable URL — a bare slug or uuid forces the reader to hunt. The base URL is `https://firegoat.ai/evals`.
 
 ## Link formats
-With `{orgDomain}` = the org's domain (e.g. `mastra.ai`):
+With `{orgDomain}` = the org's domain (e.g. `acme.dev`):
 - Prompt detail: `https://firegoat.ai/evals/{orgDomain}/prompts/{promptId}` (promptId is a uuid)
 - Run (agent trace): `https://firegoat.ai/evals/{orgDomain}/reports/{slug}`. Opens the trace. Cite this by default; for a run with no trace (e.g. setup failed), link `/report` instead.
 - Trace with turn anchor: `https://firegoat.ai/evals/{orgDomain}/reports/{slug}/trace#turn-{N}`
