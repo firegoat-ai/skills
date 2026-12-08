@@ -28,7 +28,7 @@ Not servable (retired upstream): Claude Sonnet 3.7, Haiku 3.5, Sonnet 4, Opus 4,
 
 `mastracode` is Mastra Code and `copilot-cli` is GitHub Copilot. Both take only `provider/model` ids (a bare `claude-sonnet-5-5` is rejected). `copilot-cli` runs on an Anthropic key (BYOK), so Copilot-hosted models aren't available. The `mastra/<provider>/<model>` ids run through Mastra's model gateway and exist only on `mastracode`. Avoid `mastra/minimax/minimax-m3.1-flash`: it is accepted but loops on `mastracode` (dozens of calls and millions of tokens on a trivial prompt). `grok-build` is xAI's Grok Build agent and runs only grok-4.7.
 
-Only `claude-code` has a user emulator and browser agent. On every other harness, a question the agent asks the user mid-run goes unanswered, so it can't get a key or a sign-up done by asking. Give it what it needs up front (env credentials), or compare harnesses only on tasks that don't need a question.
+`claude-code`, `codex`, `opencode` and `grok-build` run with the browser agent, which answers as the simulated user when the agent stops and asks. On every other harness, a question the agent asks the user mid-run goes unanswered, so it can't get a key or a sign-up done by asking. Give it what it needs up front (env credentials), or compare harnesses only on tasks that don't need a question.
 
 A `[1m]` id runs the same model with a 1M-token context window: Claude Code budgets a bare id at 200k and auto-compacts past that.
 
