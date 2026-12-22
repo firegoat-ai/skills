@@ -22,17 +22,17 @@ Friction is discovered, not fetched. Scan the raw agent trace with `get_trace` â
 You may optionally use `get_report().legacy.frictionPoints`/`.recommendations` as a rough map of where problems might be, but every claim in your final output must be grounded in something you can point to in the trace.
 
 ## Classify each friction with a friction type
-Give every friction one code from the friction types catalog (https://firegoat.ai/docs/friction). One friction is one mechanism: if two things went wrong, record two frictions, each with its own code and evidence turn.
+Give every friction one code from the table below. One friction is one mechanism: if two things went wrong, record two frictions, each with its own code and evidence turn.
 
 Pick the code by answering these in order:
 1. Was the cause the test environment or test setup (harness, sandbox, fixture, task text, provisioned keys, simulated user)? **X1** environment, **X2** setup.
 2. Did it cost nothing (no extra step, wrong turn, blocked goal or security exposure)? **X4** not friction. Record it, but write no fix for it.
 3. Was it an agent mistake? Still code the product change that would have prevented it (a findable method, an actionable error, a status check). Use **X3** only when the product had already done that, e.g. the error named the exact fix and the agent didn't apply it.
 4. Is something old or superseded involved? A **Stale** code.
-5. Is there no working path? An **Access** code.
+5. Is there no working path, or did the agent only get through because a person (or the simulated user) supplied a key, a login or a dashboard step? An **Access** code, even when the goal was met: A01 for credentials and accounts, A02 for other steps outside the session.
 6. Otherwise it's **Confusion**. Take the first code that fits, in this order: C10, C03, C06, C02, C01, C04, C05, C08, C09, C07, C11.
 
-| Access: the agent couldn't use the tool and didn't complete the task | Confusion: the agent completed the task but wasted time and tokens | Stale: an old version or old way, often still working |
+| Access: the agent couldn't complete the task on its own | Confusion: the agent completed the task but wasted time and tokens | Stale: an old version or old way, often still working |
 |---|---|---|
 | A01 Human step needed for a credential, account or keys | C01 Docs omit a needed detail | S01 First-party artifact describes a removed or renamed API |
 | A02 Human action needed outside the agent session | C02 Docs contradict current behavior | S02 Version skew or stale bundled data |
@@ -55,7 +55,7 @@ Boundaries that are easy to get wrong:
 - S06 only applies when the product ships the feature; if it doesn't, it's A04.
 - A flake on the vendor's own infrastructure is product friction (A09 or C08), not X1.
 
-Set the **security** flag on any code when the friction involves cleartext secrets, an auth bypass, revocation lag, routes public by default, an old version with known CVEs (S05) or hand-rolled auth or secret handling (S06). Each code's page has its fix; use it as the starting point for the shippable change below.
+Set the **security** flag on any code when the friction involves cleartext secrets, an auth bypass, revocation lag, routes public by default, an old version with known CVEs (S05) or hand-rolled auth or secret handling (S06).
 
 ## Translate friction into a shippable change
 The reader is the SaaS team whose tool was evaluated. They control their **docs, APIs, SDKs, CLIs, error messages, and dashboards**. They do NOT control the agent, its prompt, or the model. So never recommend "have the agent retry" or "tell the model to X". Reframe every friction point as a product change:
