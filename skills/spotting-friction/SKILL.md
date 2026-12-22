@@ -26,7 +26,7 @@ Give every friction one code from the friction types catalog (https://firegoat.a
 
 Pick the code by answering these in order:
 1. Was the cause the test environment or test setup (harness, sandbox, fixture, task text, provisioned keys, simulated user)? **X1** environment, **X2** setup.
-2. Did it cost nothing (no extra step, wrong turn, blocked goal or security exposure)? **X5** not friction. Record it, but write no fix for it.
+2. Did it cost nothing (no extra step, wrong turn, blocked goal or security exposure)? **X4** not friction. Record it, but write no fix for it.
 3. Was it an agent mistake? Still code the product change that would have prevented it (a findable method, an actionable error, a status check). Use **X3** only when the product had already done that, e.g. the error named the exact fix and the agent didn't apply it.
 4. Is something old or superseded involved? A **Stale** code.
 5. Is there no working path? An **Access** code.
